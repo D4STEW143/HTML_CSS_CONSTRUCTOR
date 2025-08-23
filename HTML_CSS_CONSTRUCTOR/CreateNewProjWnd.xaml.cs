@@ -21,6 +21,7 @@ namespace HTML_CSS_CONSTRUCTOR
 	public partial class CreateNewProjWnd : Window
 	{
 		private string SelectedPath { get; set; }
+		public string prjPath { get; set; }
 		public CreateNewProjWnd()
 		{
 			InitializeComponent();
@@ -40,7 +41,9 @@ namespace HTML_CSS_CONSTRUCTOR
 				this.Close();
 			}
 			else MessageBox.Show("Ошибка создания проекта.");
-
+			prjPath = $"{structScaff.ProjectPath}/{structScaff.ProjectName}";
+			PrjSettingsMngr settingsMngr = new PrjSettingsMngr(structScaff.ProjectName, SelectedPath);
+			settingsMngr.CreateSettingsFile();
 		}
 
 		private void btnSelectDir_Click(object sender, RoutedEventArgs e)

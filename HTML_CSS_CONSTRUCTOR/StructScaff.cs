@@ -71,7 +71,7 @@ namespace HTML_CSS_CONSTRUCTOR
 		public int CreatePrjStructure()
 		{
 			//!HTML И CSS ВСЕГДА НА ПЕРВЫХ МЕСТАХ
-			string[] fldnms = { "html", "css", "img" };
+			string[] fldnms = { "html", "css", "img", "debug" };
 			try
 			{
 				for (int i = 0; i < fldnms.Length; i++)

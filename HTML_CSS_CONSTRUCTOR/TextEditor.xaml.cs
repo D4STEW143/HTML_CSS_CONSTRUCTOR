@@ -11,7 +11,9 @@ using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
-using System.Windows.Forms;
+//using System.Windows.Forms;
+using System.IO;
+using System.Runtime.ConstrainedExecution;
 
 namespace HTML_CSS_CONSTRUCTOR
 {
@@ -25,15 +27,31 @@ namespace HTML_CSS_CONSTRUCTOR
             InitializeComponent();
         }
 
-        private string GetRTFtext(System.Windows.Controls.RichTextBox rtb) {
+        private void GetRTF(RichTextBox rtb) {
             TextRange textRange = new TextRange(rtb.Document.ContentStart, rtb.Document.ContentEnd);
-            return textRange.Text;
+            PrjSettingsMngr prjSettings = new PrjSettingsMngr();
+            FileStream fs = new FileStream($"{prjSettings.GetPrjPath()}\\RTFdoc.rtf", FileMode.Create);
+            textRange.Save(fs, DataFormats.Rtf);
+            fs.Close();
         }
 
-		private void btnHTMLConvert_Click(object sender, RoutedEventArgs e)
+        private void btnHTMLConvert_Click(object sender, RoutedEventArgs e)
 		{
             RTFtoHTMLConvertor rtfhtml = new RTFtoHTMLConvertor();
-            string nonconv = GetRTFtext(rtbTextEditor);
+            GetRTF(rtbTextEditor);
+            string rtf = string.Empty;
+            PrjSettingsMngr prjSettings = new PrjSettingsMngr();
+            using(StreamReader sr = new StreamReader($"{prjSettings.GetPrjPath()}RTFdoc.rtf")) {
+                rtf = sr.ReadToEnd();
+            }
+            string conv = string.Empty;
+            byte[] bytearr = Encoding.ASCII.GetBytes(rtf);
+            using (MemoryStream ms = new MemoryStream(bytearr)) { 
+                conv = rtfhtml.Convert(ms);
+            }
+            using (StreamWriter sw = new StreamWriter($"{prjSettings.GetPrjPath()}temp.html", false)) {
+                sw.WriteLine(conv);
+            }
         }
     }
 }
